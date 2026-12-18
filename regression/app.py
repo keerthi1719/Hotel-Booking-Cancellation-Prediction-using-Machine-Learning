@@ -6,8 +6,17 @@ import joblib
 st.set_page_config(page_title="best_regression_model.pkl", page_icon="🎓", layout="wide")
 
 
+from pathlib import Path
+import joblib
 
-model = joblib.load(r"E:\AIML T AND P\regression\best_regression_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_PATH = BASE_DIR / "models" / "best_regression_model.pkl"
+
+if not MODEL_PATH.exists():
+    raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
+
+model = joblib.load(MODEL_PATH)
 
 st.title("Student Final Mark Prediction")
 st.write("Predict a student's final grade")
