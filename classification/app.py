@@ -4,7 +4,13 @@ import joblib
 
 st.set_page_config(page_title="Hotel Booking Cancellation Prediction", page_icon="🏨", layout="wide")
 
-model = joblib.load(r"E:\AIML T AND P\classification\best_classification_model.pkl")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+MODEL_PATH = BASE_DIR / "best_classification_model.pkl"
+
+model = joblib.load(MODEL_PATH)
 
 st.title(":red[Hotel Booking Cancellation Prediction]")
 st.write("Predict whether a hotel booking will be canceled or not")
